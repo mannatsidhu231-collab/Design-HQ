@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Designer's HQ — Creative Command Center</title>
+  <meta name="description" content="Designer's HQ is the ultimate creative command center for UI/UX, graphic, and motion designers. Curated resources, tools, and inspiration.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lenis Smooth Scroll -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- SVG Noise Filter -->
+  <svg style="position:absolute;width:0;height:0;">
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </svg>
+  <div class="noise-overlay"></div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor">
+    <div class="cursor-crosshair">
+      <span class="ch-line ch-h"></span>
+      <span class="ch-line ch-v"></span>
+      <span class="ch-dot"></span>
+    </div>
+  </div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <svg class="cursor-ring-svg" id="cursorRing" width="60" height="60" viewBox="0 0 60 60">
+    <circle class="ring-track" cx="30" cy="30" r="24" fill="none" stroke="rgba(200,255,0,.08)" stroke-width="1"/>
+    <circle class="ring-dash" cx="30" cy="30" r="24" fill="none" stroke="#C8FF00" stroke-width="1.5" stroke-dasharray="8 6" stroke-linecap="round"/>
+    <path id="cursorTextPath" d="M30,6 a24,24 0 1,1 0,48 a24,24 0 1,1 0,-48" fill="none"/>
+    <text class="ring-label" fill="#C8FF00" font-size="7" font-family="DM Mono, monospace" letter-spacing="4">
+      <textPath href="#cursorTextPath" startOffset="0%">EXPLORE · EXPLORE · </textPath>
+    </text>
+  </svg>
+
+  <!-- Navigation -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" data-cursor-hover>
+        <span class="logo-icon">◆</span>
+        <span class="logo-text">DHQ</span>
+      </a>
+      <div class="nav-links">
+        <a href="#resources" class="nav-link" data-cursor-hover>Resources</a>
+        <a href="#gallery" class="nav-link" data-cursor-hover>Gallery</a>
+        <a href="#tools" class="nav-link" data-cursor-hover>Tools</a>
+        <a href="#motion" class="nav-link" data-cursor-hover>Motion</a>
+        <a href="#contact" class="nav-link" data-cursor-hover>Contact</a>
+      </div>
+      <button class="nav-cta" data-cursor-hover>Join HQ</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="liquid-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="blob blob-4"></div>
+      <div class="blob blob-5"></div>
+      <div class="blob blob-6"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-tag"><span class="tag-dot"></span> Creative Command Center</p>
+      <h1 class="hero-title" id="heroTitle">
+        <span class="title-line"><span class="title-word">Designer's</span></span>
+        <span class="title-line"><span class="title-word">Head</span><span class="title-word accent">quarters</span></span>
+      </h1>
+      <p class="hero-desc">The definitive hub for UI/UX, graphic &amp; motion designers. Curated tools, resources, and inspiration — all in one place.</p>
+      <div class="hero-actions">
+        <a href="#resources" class="btn btn-primary" data-cursor-hover>Explore Resources</a>
+        <a href="#gallery" class="btn btn-ghost" data-cursor-hover>View Gallery</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" data-count="2400">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Resources</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="180">0</span><span class="stat-suffix">+</span>
+          <span class="stat-label">Tools Reviewed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="50">0</span><span class="stat-suffix">K</span>
+          <span class="stat-label">Designers</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Resource Hub -->
+  <section class="section resources" id="resources">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">01 / Resources</span>
+        <h2 class="section-title" data-animate="slide-left">Resource Hub</h2>
+        <p class="section-desc">Handpicked tools and assets to supercharge your design workflow.</p>
+      </div>
+      <div class="resource-grid">
+        <div class="resource-card" data-cursor-hover data-tilt>
+          <div class="card-icon-anim">
+            <svg viewBox="0 0 48 48" width="48" height="48">
+              <circle cx="24" cy="24" r="16" fill="none" stroke="url(#colorGrad)" stroke-width="2.5" stroke-dasharray="12 4" class="icon-spin"/>
+              <circle cx="24" cy="14" r="3.5" fill="#C8FF00" class="icon-dot-pulse"/>
+              <circle cx="32" cy="28" r="3.5" fill="#FF4D6D" class="icon-dot-pulse d1"/>
+              <circle cx="16" cy="28" r="3.5" fill="#00E5FF" class="icon-dot-pulse d2"/>
+              <defs><linearGradient id="colorGrad" x1="0" y1="0" x2="48" y2="48"><stop offset="0%" stop-color="#C8FF00"/><stop offset="50%" stop-color="#FF4D6D"/><stop offset="100%" stop-color="#00E5FF"/></linearGradient></defs>
+            </svg>
+          </div>
+          <h3 class="card-title">Color Systems</h3>
+          <p class="card-desc">Curated palettes, gradient generators, and color theory guides for creating cohesive visual identities.</p>
+          <span class="card-link">Explore <span>→</span></span>
+        </div>
+        <div class="resource-card" data-cursor-hover data-tilt>
+          <div class="card-icon-anim">
+            <svg viewBox="0 0 48 48" width="48" height="48">
+              <text x="12" y="34" font-family="'Bebas Neue',sans-serif" font-size="30" fill="none" stroke="var(--accent)" stroke-width="1.2" class="icon-draw-text">A</text>
+              <line x1="30" y1="12" x2="30" y2="36" stroke="var(--accent)" stroke-width="1" opacity=".4" class="icon-blink-cursor"/>
+              <rect x="34" y="16" width="8" height="2" rx="1" fill="var(--accent)" opacity=".3"/>
+              <rect x="34" y="22" width="6" height="2" rx="1" fill="var(--accent)" opacity=".2"/>
+              <rect x="34" y="28" width="7" height="2" rx="1" fill="var(--accent)" opacity=".15"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Typography</h3>
+          <p class="card-desc">Font pairing tools, variable font playgrounds, and type scale calculators for perfect hierarchy.</p>
+          <span class="card-link">Explore <span>→</span></span>
+        </div>
+        <div class="resource-card" data-cursor-hover data-tilt>
+          <div class="card-icon-anim">
+            <svg viewBox="0 0 48 48" width="48" height="48">
+              <rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="var(--accent)" stroke-width="1.5" class="icon-pop p1"/>
+              <circle cx="33" cy="14" r="6" fill="none" stroke="#00E5FF" stroke-width="1.5" class="icon-pop p2"/>
+              <polygon points="14,42 8,32 20,32" fill="none" stroke="#FF4D6D" stroke-width="1.5" class="icon-pop p3"/>
+              <rect x="27" y="27" width="14" height="14" rx="2" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 2" class="icon-spin-slow"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Icon Libraries</h3>
+          <p class="card-desc">Open-source icon sets, custom glyph generators, and SVG optimization tools.</p>
+          <span class="card-link">Explore <span>→</span></span>
+        </div>
+        <div class="resource-card" data-cursor-hover data-tilt>
+          <div class="card-icon-anim">
+            <svg viewBox="0 0 48 48" width="48" height="48">
+              <rect x="6" y="6" width="16" height="10" rx="2" fill="rgba(200,255,0,.15)" stroke="var(--accent)" stroke-width="1" class="icon-grid-pulse g1"/>
+              <rect x="26" y="6" width="16" height="10" rx="2" fill="rgba(0,229,255,.12)" stroke="#00E5FF" stroke-width="1" class="icon-grid-pulse g2"/>
+              <rect x="6" y="20" width="36" height="10" rx="2" fill="rgba(200,255,0,.08)" stroke="var(--accent)" stroke-width="1" class="icon-grid-pulse g3"/>
+              <rect x="6" y="34" width="10" height="8" rx="2" fill="rgba(255,77,109,.12)" stroke="#FF4D6D" stroke-width="1" class="icon-grid-pulse g4"/>
+              <rect x="20" y="34" width="22" height="8" rx="2" fill="rgba(200,255,0,.1)" stroke="var(--accent)" stroke-width="1" class="icon-grid-pulse g5"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Layout Systems</h3>
+          <p class="card-desc">Grid generators, spacing calculators, and responsive breakpoint managers for pixel-perfect layouts.</p>
+          <span class="card-link">Explore <span>→</span></span>
+        </div>
+        <div class="resource-card" data-cursor-hover data-tilt>
+          <div class="card-icon-anim">
+            <svg viewBox="0 0 48 48" width="48" height="48">
+              <g class="icon-cube-rotate">
+                <polygon points="24,8 38,16 38,32 24,40 10,32 10,16" fill="none" stroke="url(#cubeGrad)" stroke-width="1.5" stroke-linejoin="round"/>
+                <line x1="24" y1="8" x2="24" y2="24" stroke="var(--accent)" stroke-width="1" opacity=".5"/>
+                <line x1="10" y1="16" x2="24" y2="24" stroke="#00E5FF" stroke-width="1" opacity=".4"/>
+                <line x1="38" y1="16" x2="24" y2="24" stroke="#FF4D6D" stroke-width="1" opacity=".4"/>
+                <circle cx="24" cy="24" r="2" fill="var(--accent)" class="icon-dot-pulse"/>
+              </g>
+              <defs><linearGradient id="cubeGrad" x1="0" y1="0" x2="48" y2="48"><stop offset="0%" stop-color="#C8FF00"/><stop offset="100%" stop-color="#00E5FF"/></linearGradient></defs>
+            </svg>
+          </div>
+          <h3 class="card-title">3D & Motion</h3>
+          <p class="card-desc">Spline assets, Lottie animations, and shader playgrounds for immersive experiences.</p>
+          <span class="card-link">Explore <span>→</span></span>
+        </div>
+        <div class="resource-card" data-cursor-hover data-tilt>
+          <div class="card-icon-anim">
+            <svg viewBox="0 0 48 48" width="48" height="48">
+              <polygon points="24,4 42,14 42,34 24,44 6,34 6,14" fill="none" stroke="var(--accent)" stroke-width="1.5" class="icon-hex-breathe"/>
+              <polygon points="24,12 34,18 34,30 24,36 14,30 14,18" fill="rgba(200,255,0,.08)" stroke="var(--accent)" stroke-width="1" opacity=".5" class="icon-hex-breathe d1"/>
+              <circle cx="24" cy="24" r="3" fill="var(--accent)" opacity=".6" class="icon-dot-pulse"/>
+            </svg>
+          </div>
+          <h3 class="card-title">Design Tokens</h3>
+          <p class="card-desc">Token generators, Figma-to-code bridges, and style dictionary templates for design systems.</p>
+          <span class="card-link">Explore <span>→</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- UI Inspiration Gallery -->
+  <section class="section gallery" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">02 / Inspiration</span>
+        <h2 class="section-title" data-animate="slide-left">UI Inspiration Gallery</h2>
+        <p class="section-desc">Curated UI designs from the world's best digital creators.</p>
+      </div>
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all" data-cursor-hover>All</button>
+        <button class="filter-btn" data-filter="web" data-cursor-hover>Web</button>
+        <button class="filter-btn" data-filter="mobile" data-cursor-hover>Mobile</button>
+        <button class="filter-btn" data-filter="dashboard" data-cursor-hover>Dashboard</button>
+        <button class="filter-btn" data-filter="branding" data-cursor-hover>Branding</button>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item spoiler" data-category="web" data-cursor-hover>
+          <div class="gallery-img" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);">
+            <div class="ui-mockup mockup-portfolio">
+              <div class="mock-nav"><span class="mock-dot"></span><span class="mock-dot c"></span><span class="mock-dot y"></span><div class="mock-bar"></div></div>
+              <div class="mock-hero-block"><div class="mock-title-line"></div><div class="mock-title-line short"></div><div class="mock-subtitle"></div></div>
+              <div class="mock-grid-3"><span></span><span></span><span></span></div>
+            </div>
+            <div class="spoiler-overlay"><span>Hover to Reveal</span></div>
+          </div>
+          <div class="gallery-info"><span class="gallery-cat">Web</span><span class="gallery-author">@studio.ink</span></div>
+        </div>
+        <div class="gallery-item tall spoiler" data-category="mobile" data-cursor-hover>
+          <div class="gallery-img" style="background:linear-gradient(135deg,#0d1117,#161b22,#21262d);">
+            <div class="ui-mockup mockup-mobile">
+              <div class="mock-phone">
+                <div class="mock-status-bar"><span></span><span></span></div>
+                <div class="mock-card-stack"><div class="mock-card-item accent-bg"></div><div class="mock-card-item"></div><div class="mock-card-item"></div></div>
+                <div class="mock-bottom-nav"><span></span><span class="active"></span><span></span><span></span></div>
+              </div>
+            </div>
+            <div class="spoiler-overlay"><span>Hover to Reveal</span></div>
+          </div>
+          <div class="gallery-info"><span class="gallery-cat">Mobile</span><span class="gallery-author">@pixelcraft</span></div>
+        </div>
+        <div class="gallery-item spoiler" data-category="dashboard" data-cursor-hover>
+          <div class="gallery-img" style="background:linear-gradient(135deg,#1b1b2f,#162447,#1f4068);">
+            <div class="ui-mockup mockup-dash">
+              <div class="mock-sidebar"><span></span><span></span><span></span><span></span></div>
+              <div class="mock-main">
+                <div class="mock-topbar"><div class="mock-bar"></div><span class="mock-dot"></span></div>
+                <div class="mock-chart"><div class="mock-bar-v h1"></div><div class="mock-bar-v h2"></div><div class="mock-bar-v h3"></div><div class="mock-bar-v h4"></div><div class="mock-bar-v h5"></div></div>
+              </div>
+            </div>
+            <div class="spoiler-overlay"><span>Hover to Reveal</span></div>
+          </div>
+          <div class="gallery-info"><span class="gallery-cat">Dashboard</span><span class="gallery-author">@dataviz.co</span></div>
+        </div>
+        <div class="gallery-item spoiler" data-category="branding" data-cursor-hover>
+          <div class="gallery-img" style="background:linear-gradient(135deg,#2d132c,#801336,#c72c41);">
+            <div class="ui-mockup mockup-brand">
+              <div class="mock-logo-circle"></div>
+              <div class="mock-title-line center"></div>
+              <div class="mock-swatch-row"><span class="sw s1"></span><span class="sw s2"></span><span class="sw s3"></span><span class="sw s4"></span></div>
+              <div class="mock-type-sample"><div class="mock-bar wide"></div><div class="mock-bar"></div></div>
+            </div>
+            <div class="spoiler-overlay"><span>Hover to Reveal</span></div>
+          </div>
+          <div class="gallery-info"><span class="gallery-cat">Branding</span><span class="gallery-author">@forma.studio</span></div>
+        </div>
+        <div class="gallery-item tall spoiler" data-category="web" data-cursor-hover>
+          <div class="gallery-img" style="background:linear-gradient(135deg,#0c0c1d,#1a1a3e,#2d2d6b);">
+            <div class="ui-mockup mockup-saas">
+              <div class="mock-nav"><span class="mock-dot"></span><div class="mock-bar"></div><div class="mock-bar short"></div></div>
+              <div class="mock-hero-block">
+                <div class="mock-title-line"></div><div class="mock-subtitle"></div>
+                <div class="mock-cta-row"><span class="mock-btn accent-bg"></span><span class="mock-btn outline"></span></div>
+              </div>
+              <div class="mock-feature-grid"><span></span><span></span><span></span></div>
+              <div class="mock-testimonial"><div class="mock-avatar"></div><div class="mock-bar wide"></div></div>
+            </div>
+            <div class="spoiler-overlay"><span>Hover to Reveal</span></div>
+          </div>
+          <div class="gallery-info"><span class="gallery-cat">Web</span><span class="gallery-author">@nightowl</span></div>
+        </div>
+        <div class="gallery-item spoiler" data-category="mobile" data-cursor-hover>
+          <div class="gallery-img" style="background:linear-gradient(135deg,#1a1a1a,#2d2d2d,#3d3d3d);">
+            <div class="ui-mockup mockup-mobile">
+              <div class="mock-phone">
+                <div class="mock-status-bar"><span></span><span></span></div>
+                <div class="mock-big-stat"><div class="mock-circle-chart"></div></div>
+                <div class="mock-list"><div class="mock-list-item"></div><div class="mock-list-item"></div><div class="mock-list-item"></div></div>
+                <div class="mock-bottom-nav"><span></span><span></span><span class="active"></span><span></span></div>
+              </div>
+            </div>
+            <div class="spoiler-overlay"><span>Hover to Reveal</span></div>
+          </div>
+          <div class="gallery-info"><span class="gallery-cat">Mobile</span><span class="gallery-author">@motionlab</span></div>
+        </div>
+        <div class="gallery-item spoiler" data-category="dashboard" data-cursor-hover>
+          <div class="gallery-img" style="background:linear-gradient(135deg,#0a192f,#112240,#1d3557);">
+            <div class="ui-mockup mockup-dash">
+              <div class="mock-sidebar"><span></span><span></span><span></span><span></span></div>
+              <div class="mock-main">
+                <div class="mock-topbar"><div class="mock-bar"></div><span class="mock-dot"></span></div>
+                <div class="mock-stat-row"><span class="mock-stat-card"></span><span class="mock-stat-card"></span><span class="mock-stat-card"></span></div>
+                <div class="mock-table"><div class="mock-row"></div><div class="mock-row"></div><div class="mock-row"></div></div>
+              </div>
+            </div>
+            <div class="spoiler-overlay"><span>Hover to Reveal</span></div>
+          </div>
+          <div class="gallery-info"><span class="gallery-cat">Dashboard</span><span class="gallery-author">@gridworks</span></div>
+        </div>
+        <div class="gallery-item spoiler" data-category="branding" data-cursor-hover>
+          <div class="gallery-img" style="background:linear-gradient(135deg,#1c1c1c,#2a2a2a,#383838);">
+            <div class="ui-mockup mockup-brand">
+              <div class="mock-packshot"><div class="mock-box"></div><div class="mock-label"><div class="mock-bar short"></div><div class="mock-bar"></div></div></div>
+            </div>
+            <div class="spoiler-overlay"><span>Hover to Reveal</span></div>
+          </div>
+          <div class="gallery-info"><span class="gallery-cat">Branding</span><span class="gallery-author">@crafthaus</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Tool Comparator -->
+  <section class="section tools" id="tools">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">03 / Compare</span>
+        <h2 class="section-title" data-animate="slide-left">Tool Comparator</h2>
+        <p class="section-desc">Side-by-side breakdowns of the most popular design tools.</p>
+      </div>
+      <div class="tabs">
+        <div class="tab-list" id="tabList">
+          <button class="tab-btn active" data-tab="design" data-cursor-hover>Design Tools</button>
+          <button class="tab-btn" data-tab="prototype" data-cursor-hover>Prototyping</button>
+          <button class="tab-btn" data-tab="handoff" data-cursor-hover>Dev Handoff</button>
+          <div class="tab-indicator" id="tabIndicator"></div>
+        </div>
+        <div class="tab-panels">
+          <div class="tab-panel active" data-panel="design">
+            <table class="compare-table">
+              <thead>
+                <tr><th>Feature</th><th>Figma</th><th>Sketch</th><th>Adobe XD</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Real-time Collaboration</td><td class="check">✓</td><td class="partial">◐</td><td class="check">✓</td></tr>
+                <tr><td>Auto Layout</td><td class="check">✓</td><td class="check">✓</td><td class="partial">◐</td></tr>
+                <tr><td>Design Tokens</td><td class="check">✓</td><td class="partial">◐</td><td class="x">✗</td></tr>
+                <tr><td>Plugin Ecosystem</td><td class="check">✓</td><td class="check">✓</td><td class="partial">◐</td></tr>
+                <tr><td>Variable Fonts</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Branching</td><td class="check">✓</td><td class="x">✗</td><td class="x">✗</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tab-panel" data-panel="prototype">
+            <table class="compare-table">
+              <thead>
+                <tr><th>Feature</th><th>Figma</th><th>Principle</th><th>ProtoPie</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Smart Animate</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Micro-interactions</td><td class="partial">◐</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Sensor Input</td><td class="x">✗</td><td class="x">✗</td><td class="check">✓</td></tr>
+                <tr><td>Code Export</td><td class="partial">◐</td><td class="x">✗</td><td class="check">✓</td></tr>
+                <tr><td>Variables</td><td class="check">✓</td><td class="partial">◐</td><td class="check">✓</td></tr>
+                <tr><td>Voice/Camera</td><td class="x">✗</td><td class="x">✗</td><td class="check">✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tab-panel" data-panel="handoff">
+            <table class="compare-table">
+              <thead>
+                <tr><th>Feature</th><th>Zeplin</th><th>Figma Inspect</th><th>Storybook</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Auto CSS</td><td class="check">✓</td><td class="check">✓</td><td class="partial">◐</td></tr>
+                <tr><td>Token Sync</td><td class="check">✓</td><td class="partial">◐</td><td class="check">✓</td></tr>
+                <tr><td>Component Docs</td><td class="partial">◐</td><td class="partial">◐</td><td class="check">✓</td></tr>
+                <tr><td>Version Diff</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+                <tr><td>Asset Export</td><td class="check">✓</td><td class="check">✓</td><td class="x">✗</td></tr>
+                <tr><td>Interactive Docs</td><td class="x">✗</td><td class="x">✗</td><td class="check">✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Motion Showcase -->
+  <section class="section motion" id="motion">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">04 / Motion</span>
+        <h2 class="section-title" data-animate="slide-left">Motion Showcase</h2>
+        <p class="section-desc">Live CSS animation demos — hover and interact to explore each effect.</p>
+      </div>
+      <div class="motion-grid">
+        <div class="motion-card" data-cursor-hover>
+          <div class="motion-demo" id="motionPulse">
+            <div class="pulse-circle"></div>
+            <div class="pulse-circle delay-1"></div>
+            <div class="pulse-circle delay-2"></div>
+          </div>
+          <h4 class="motion-title">Ripple Pulse</h4>
+          <code class="motion-code">animation: pulse 2s ease-out infinite</code>
+        </div>
+        <div class="motion-card" data-cursor-hover>
+          <div class="motion-demo" id="motionOrbit">
+            <div class="orbit-center"></div>
+            <div class="orbit-ring"><div class="orbit-dot"></div></div>
+            <div class="orbit-ring ring-2"><div class="orbit-dot dot-2"></div></div>
+          </div>
+          <h4 class="motion-title">Orbital Paths</h4>
+          <code class="motion-code">animation: orbit 4s linear infinite</code>
+        </div>
+        <div class="motion-card" data-cursor-hover>
+          <div class="motion-demo" id="motionMorph">
+            <div class="morph-shape"></div>
+          </div>
+          <h4 class="motion-title">Shape Morph</h4>
+          <code class="motion-code">animation: morph 6s ease-in-out infinite</code>
+        </div>
+        <div class="motion-card" data-cursor-hover>
+          <div class="motion-demo" id="motionGlitch">
+            <span class="glitch-text" data-text="GLITCH">GLITCH</span>
+          </div>
+          <h4 class="motion-title">Glitch Effect</h4>
+          <code class="motion-code">animation: glitch 3s steps(20) infinite</code>
+        </div>
+        <div class="motion-card" data-cursor-hover>
+          <div class="motion-demo" id="motionWave">
+            <div class="wave-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <h4 class="motion-title">Audio Wave</h4>
+          <code class="motion-code">animation: wave 1.2s ease-in-out infinite</code>
+        </div>
+        <div class="motion-card" data-cursor-hover>
+          <div class="motion-demo" id="motionLoader">
+            <div class="loader-ring">
+              <div class="loader-segment"></div>
+            </div>
+          </div>
+          <h4 class="motion-title">Spinner Loader</h4>
+          <code class="motion-code">animation: spin 1s linear infinite</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Chatbot Section -->
+  <section class="section chatbot" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">05 / Connect</span>
+        <h2 class="section-title" data-animate="slide-left">Design Assistant</h2>
+        <p class="section-desc">Need help finding the right tool or resource? Chat with our AI design assistant.</p>
+      </div>
+      <div id="chatbot-container" class="chatbot-placeholder">
+        <div class="chatbot-mock">
+          <div class="chatbot-header">
+            <div class="chatbot-avatar"></div>
+            <div>
+              <strong>DHQ Assistant</strong>
+              <span class="chatbot-status">● Online</span>
+            </div>
+          </div>
+          <div class="chatbot-messages">
+            <div class="chat-msg bot">Hey! 👋 I'm the DHQ assistant. Ask me about design tools, resources, or career advice.</div>
+          </div>
+          <div class="chatbot-input">
+            <input type="text" placeholder="Ask about design tools..." data-cursor-hover>
+            <button data-cursor-hover>Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo"><span class="logo-icon">◆</span> Designer's HQ</span>
+          <p class="footer-tagline">The creative command center for designers who push pixels and break boundaries.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <a href="#resources" data-cursor-hover>Resources</a>
+          <a href="#gallery" data-cursor-hover>Gallery</a>
+          <a href="#tools" data-cursor-hover>Tools</a>
+          <a href="#motion" data-cursor-hover>Motion</a>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <a href="#" data-cursor-hover>Discord</a>
+          <a href="#" data-cursor-hover>Twitter / X</a>
+          <a href="#" data-cursor-hover>Dribbble</a>
+          <a href="#" data-cursor-hover>Behance</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#" data-cursor-hover>Privacy</a>
+          <a href="#" data-cursor-hover>Terms</a>
+          <a href="#" data-cursor-hover>Cookies</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Designer's HQ. Crafted with obsession.</span>
+        <span class="footer-made">Built with <span class="accent">♥</span> for designers</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
